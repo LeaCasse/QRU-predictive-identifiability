@@ -15,17 +15,18 @@ ROOT=Path(__file__).resolve().parent
 
 def mechanism(data):
     fig,axs=plt.subplots(2,2,figsize=(6.6,4.7),layout='constrained')
-    a,b,c,d=axs.ravel();a.set_axis_off();a.set(xlim=(-.18,1.22),ylim=(-.75,3.6))
-    panel(a,'(a) Hidden paths, shared frequencies')
-    rows=[('A',(1,-1),3,2.5,BLUE,'o'),('B',(-1,0),2,2.5,ORANGE,'s'),('A',(-1,1),1,.5,BLUE,'o'),('B',(1,0),0,.5,ORANGE,'s')]
-    for branch,tag,y,z,col,mark in rows:
-        assert sum(t*w for t,w in zip(tag,(1,2)))==(-1 if z==2.5 else 1)
-        a.text(-.17,y,f'{branch}: '+str(tag),ha='left',va='center',fontsize=8)
-        a.scatter(.38,y,color=col,marker=mark,s=20,zorder=3)
-        a.annotate('',xy=(.95,z),xytext=(.40,y),arrowprops={'arrowstyle':'->','color':col,'lw':1.25,'linestyle':'-' if branch=='A' else '--'})
-    for z,w in [(2.5,-1),(.5,1)]:
-        a.text(.98,z,rf'$\omega={w:+d}$'+'\n'+r'$C_\omega=1/2$',ha='left',va='center',fontsize=8)
-    a.text(.35,-.65,r'$\alpha_0=(1,2),\quad a_s=1/2$',ha='center',fontsize=8)
+    a,b,c,d=axs.ravel()
+    a.set_axis_off()
+    a.set(xlim=(-.18,1.38),ylim=(-.7,2.85))
+    panel(a,'(a) Two paths, one positive frequency')
+    rows=[('A',(-1,1),2.0,BLUE,'o'),('B',(1,0),.85,ORANGE,'s')]
+    for branch,tag,y,col,mark in rows:
+        assert sum(t*w for t,w in zip(tag,(1,2)))==1
+        a.text(-.17,y,f'{branch}: '+str(tag),ha='left',va='center',fontsize=8.5)
+        a.scatter(.42,y,color=col,marker=mark,s=24,zorder=3)
+        a.annotate('',xy=(.97,1.43),xytext=(.45,y),arrowprops={'arrowstyle':'->','color':col,'lw':1.3,'linestyle':'-' if branch=='A' else '--'})
+    a.text(1.01,1.43,r'$\omega=+1$'+'\n'+r'$C_1=1/2$',ha='left',va='center',fontsize=8.5)
+    a.text(.53,-.42,r'$\alpha_0=(1,2)$'+', conjugate tags omitted',ha='center',fontsize=7.3)
     x=np.linspace(0,2*np.pi,513);example=data.get('illustration',data['exact']);delta=example['delta']
     b.plot(x,np.cos(x),color=BLUE,label='A',lw=1.8)
     b.plot(x,np.cos(x),color=ORANGE,label='B',ls='--',lw=1.4)

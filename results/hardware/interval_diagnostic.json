@@ -1,0 +1,195 @@
+{
+  "protocol": "fit 12 branch means in one acquisition, assess six gaps in the other; single effective common channel after each of eight reconstructed SX gates; common symmetric readout from scalar calibration",
+  "caveat": "same inputs across acquisitions; not identification, not executed-ISA recovery, and not an inference of absolute T1/T2",
+  "xs": [
+    0.0,
+    0.7853981633974483,
+    1.5707963267948966,
+    3.141592653589793,
+    4.71238898038469,
+    6.283185307179586
+  ],
+  "cross_acquisition": [
+    {
+      "model": "thermal",
+      "train": 1,
+      "test": 2,
+      "fit": [
+        0.0037275916621096286,
+        0.0041282915231686005,
+        0.0
+      ],
+      "train_gap_rmse": 0.05926199586228283,
+      "test_gap_rmse": 0.04471299468917009,
+      "common_readout_only_test_rmse": 0.04613181229127527,
+      "predicted_gaps": [
+        -0.00769211504187628,
+        -0.00209735489839373,
+        0.0033874325081816314,
+        -0.008710911989076253,
+        0.004688999411722461,
+        -0.007692115041875253
+      ],
+      "observed_gaps": [
+        0.02392578125,
+        -0.005615234375,
+        -0.01611328125,
+        -0.08984375,
+        0.049560546875,
+        0.037109375
+      ]
+    },
+    {
+      "model": "thermal_z",
+      "train": 1,
+      "test": 2,
+      "fit": [
+        0.004789760445366195,
+        0.0019764175370625336,
+        0.012289096662854411
+      ],
+      "train_gap_rmse": 0.034918034424498076,
+      "test_gap_rmse": 0.03813208230144902,
+      "common_readout_only_test_rmse": 0.04613181229127527,
+      "predicted_gaps": [
+        0.04873325648763063,
+        0.038804390215973546,
+        0.0241236015488403,
+        -0.06980843778450815,
+        -0.01352895489526168,
+        0.04873325648763194
+      ],
+      "observed_gaps": [
+        0.02392578125,
+        -0.005615234375,
+        -0.01611328125,
+        -0.08984375,
+        0.049560546875,
+        0.037109375
+      ]
+    },
+    {
+      "model": "thermal",
+      "train": 2,
+      "test": 1,
+      "fit": [
+        0.002140319018790634,
+        0.008903153526049501,
+        0.0
+      ],
+      "train_gap_rmse": 0.04394865735087427,
+      "test_gap_rmse": 0.05798229039120123,
+      "common_readout_only_test_rmse": 0.05920473078759427,
+      "predicted_gaps": [
+        -0.0029443481821764816,
+        -0.002007421107157119,
+        6.843944924628254e-05,
+        -0.006425131925654998,
+        0.004515324504435592,
+        -0.002944348182175427
+      ],
+      "observed_gaps": [
+        0.0458984375,
+        -0.00341796875,
+        -0.01318359375,
+        -0.109130859375,
+        0.0283203125,
+        0.07763671875
+      ]
+    },
+    {
+      "model": "thermal_z",
+      "train": 2,
+      "test": 1,
+      "fit": [
+        0.0028608980005550397,
+        0.007378604976998724,
+        0.008254170375714657
+      ],
+      "train_gap_rmse": 0.03434118707355935,
+      "test_gap_rmse": 0.038175191344320264,
+      "common_readout_only_test_rmse": 0.05920473078759427,
+      "predicted_gaps": [
+        0.03421872859305297,
+        0.02507910167951634,
+        0.013808400454278391,
+        -0.046744368421471394,
+        -0.007593597172295519,
+        0.03421872859305411
+      ],
+      "observed_gaps": [
+        0.0458984375,
+        -0.00341796875,
+        -0.01318359375,
+        -0.109130859375,
+        0.0283203125,
+        0.07763671875
+      ]
+    }
+  ],
+  "delay_simulation": [
+    {
+      "normalized_delay": 0.0,
+      "gamma": 1.0,
+      "predicted_gap_pi": -0.0,
+      "cos3_amplitude": -2.239973991495265e-17,
+      "formula_residual": 5.551115123125783e-16
+    },
+    {
+      "normalized_delay": 0.25,
+      "gamma": 0.7788007830714049,
+      "predicted_gap_pi": -0.22119921692859512,
+      "cos3_amplitude": 0.11059960846429752,
+      "formula_residual": 5.689893001203927e-16
+    },
+    {
+      "normalized_delay": 0.5,
+      "gamma": 0.6065306597126334,
+      "predicted_gap_pi": -0.3934693402873666,
+      "cos3_amplitude": 0.19673467014368326,
+      "formula_residual": 5.898059818321144e-16
+    },
+    {
+      "normalized_delay": 0.75,
+      "gamma": 0.4723665527410147,
+      "predicted_gap_pi": -0.5276334472589853,
+      "cos3_amplitude": 0.2638167236294926,
+      "formula_residual": 4.996003610813204e-16
+    },
+    {
+      "normalized_delay": 1.0,
+      "gamma": 0.36787944117144233,
+      "predicted_gap_pi": -0.6321205588285577,
+      "cos3_amplitude": 0.31606027941427883,
+      "formula_residual": 4.961309141293668e-16
+    },
+    {
+      "normalized_delay": 1.25,
+      "gamma": 0.2865047968601901,
+      "predicted_gap_pi": -0.7134952031398099,
+      "cos3_amplitude": 0.3567476015699048,
+      "formula_residual": 4.440892098500626e-16
+    },
+    {
+      "normalized_delay": 1.5,
+      "gamma": 0.22313016014842982,
+      "predicted_gap_pi": -0.7768698398515702,
+      "cos3_amplitude": 0.38843491992578505,
+      "formula_residual": 5.48172618408671e-16
+    },
+    {
+      "normalized_delay": 1.75,
+      "gamma": 0.17377394345044514,
+      "predicted_gap_pi": -0.8262260565495548,
+      "cos3_amplitude": 0.41311302827477736,
+      "formula_residual": 4.163336342344337e-16
+    },
+    {
+      "normalized_delay": 2.0,
+      "gamma": 0.1353352832366127,
+      "predicted_gap_pi": -0.8646647167633873,
+      "cos3_amplitude": 0.43233235838169354,
+      "formula_residual": 5.412337245047638e-16
+    }
+  ]
+}

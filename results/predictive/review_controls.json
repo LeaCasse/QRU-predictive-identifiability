@@ -1,0 +1,437 @@
+{
+  "protocol": {
+    "bootstrap_seed": 251126,
+    "bootstrap_resamples": 200000,
+    "family": "10 scenarios x 2 windows at h=5, paired phase minus passive loss improvement",
+    "equivalence_scope": "exploratory 90% percentile intervals, margins .001 and .002 fixed for sensitivity only",
+    "nonlinear": "lag one, Gaussian kernel ridge bandwidth .35 and ridge .1 in prefix-scaled units, 40-sample rolling window, fixed without tuning"
+  },
+  "contrasts": [
+    {
+      "scenario": "abrupt_planned",
+      "window": "early",
+      "gain": 0.008166260848306465,
+      "nominal95": [
+        0.004844088330654108,
+        0.01164141759831043
+      ],
+      "bonferroni20": [
+        0.0031312249696345577,
+        0.013609469700349312
+      ],
+      "bootstrap90": [
+        0.005358687090170254,
+        0.011071383554865817
+      ],
+      "equivalent_001": false,
+      "equivalent_002": false
+    },
+    {
+      "scenario": "abrupt_planned",
+      "window": "boundary",
+      "gain": 0.01198202019398794,
+      "nominal95": [
+        0.008235954930729416,
+        0.015920000568016648
+      ],
+      "bonferroni20": [
+        0.006284063943415643,
+        0.018137769995360594
+      ],
+      "bootstrap90": [
+        0.008828339538537362,
+        0.015244782531750328
+      ],
+      "equivalent_001": false,
+      "equivalent_002": false
+    },
+    {
+      "scenario": "abrupt_unannounced",
+      "window": "early",
+      "gain": 0.008166260848306465,
+      "nominal95": [
+        0.004844088330654108,
+        0.01164141759831043
+      ],
+      "bonferroni20": [
+        0.0031312249696345577,
+        0.013609469700349312
+      ],
+      "bootstrap90": [
+        0.005358687090170254,
+        0.011071383554865817
+      ],
+      "equivalent_001": false,
+      "equivalent_002": false
+    },
+    {
+      "scenario": "abrupt_unannounced",
+      "window": "boundary",
+      "gain": -0.0024468558076333195,
+      "nominal95": [
+        -0.007203373311844348,
+        0.0018581677623131082
+      ],
+      "bonferroni20": [
+        -0.010123851491075704,
+        0.003915992798538028
+      ],
+      "bootstrap90": [
+        -0.006395279212343358,
+        0.0012268585686705206
+      ],
+      "equivalent_001": false,
+      "equivalent_002": false
+    },
+    {
+      "scenario": "gradual",
+      "window": "early",
+      "gain": 0.0012718357419656684,
+      "nominal95": [
+        -8.480609847000468e-05,
+        0.002729218071670565
+      ],
+      "bonferroni20": [
+        -0.000759707106097014,
+        0.0035869283656607158
+      ],
+      "bootstrap90": [
+        0.00012199750218538567,
+        0.0024836522123111416
+      ],
+      "equivalent_001": false,
+      "equivalent_002": false
+    },
+    {
+      "scenario": "gradual",
+      "window": "boundary",
+      "gain": -0.0008118857533606894,
+      "nominal95": [
+        -0.002141450655855965,
+        0.00011062277674223817
+      ],
+      "bonferroni20": [
+        -0.003063064370876915,
+        0.00041352912634813057
+      ],
+      "bootstrap90": [
+        -0.0018890166159020569,
+        1.2229335677037733e-05
+      ],
+      "equivalent_001": false,
+      "equivalent_002": true
+    },
+    {
+      "scenario": "initially_separated",
+      "window": "early",
+      "gain": 9.00184225919417e-05,
+      "nominal95": [
+        -0.0009741560936166896,
+        0.0013486865485968207
+      ],
+      "bonferroni20": [
+        -0.001529332398133721,
+        0.0021631297186876335
+      ],
+      "bootstrap90": [
+        -0.0008098110251823925,
+        0.001115432373206448
+      ],
+      "equivalent_001": false,
+      "equivalent_002": true
+    },
+    {
+      "scenario": "initially_separated",
+      "window": "boundary",
+      "gain": -0.0011978707467018433,
+      "nominal95": [
+        -0.005620142665072738,
+        0.003327641119684899
+      ],
+      "bonferroni20": [
+        -0.008079547905660142,
+        0.005958245736160189
+      ],
+      "bootstrap90": [
+        -0.004918613269830873,
+        0.002578764226398223
+      ],
+      "equivalent_001": false,
+      "equivalent_002": false
+    },
+    {
+      "scenario": "irrelevant_inputs",
+      "window": "early",
+      "gain": -0.00017913895068370186,
+      "nominal95": [
+        -0.00048286428200999305,
+        0.00011127668268153589
+      ],
+      "bonferroni20": [
+        -0.0006570181174794684,
+        0.0002642964682140737
+      ],
+      "bootstrap90": [
+        -0.00043217614676337266,
+        6.564298316394428e-05
+      ],
+      "equivalent_001": true,
+      "equivalent_002": true
+    },
+    {
+      "scenario": "irrelevant_inputs",
+      "window": "boundary",
+      "gain": -0.00013495457228066793,
+      "nominal95": [
+        -0.0004888775335048603,
+        0.00022336164436907296
+      ],
+      "bonferroni20": [
+        -0.0006803690932877952,
+        0.00042693820348292476
+      ],
+      "bootstrap90": [
+        -0.00043090406185142683,
+        0.00016607660125612903
+      ],
+      "equivalent_001": true,
+      "equivalent_002": true
+    },
+    {
+      "scenario": "latent_reset",
+      "window": "early",
+      "gain": -0.05200845828755809,
+      "nominal95": [
+        -0.06087166429449615,
+        -0.04356819752449125
+      ],
+      "bonferroni20": [
+        -0.06591852323807947,
+        -0.03946157440844921
+      ],
+      "bootstrap90": [
+        -0.059386041131034434,
+        -0.044864365511242864
+      ],
+      "equivalent_001": false,
+      "equivalent_002": false
+    },
+    {
+      "scenario": "latent_reset",
+      "window": "boundary",
+      "gain": -0.0007762753666859786,
+      "nominal95": [
+        -0.0023067914006685733,
+        0.00038665537023314445
+      ],
+      "bonferroni20": [
+        -0.003344449142170146,
+        0.0009089263587579946
+      ],
+      "bootstrap90": [
+        -0.002012102925389421,
+        0.00022859568040097095
+      ],
+      "equivalent_001": false,
+      "equivalent_002": false
+    },
+    {
+      "scenario": "no_phase_access",
+      "window": "early",
+      "gain": 0.0,
+      "nominal95": [
+        0.0,
+        0.0
+      ],
+      "bonferroni20": [
+        0.0,
+        0.0
+      ],
+      "bootstrap90": [
+        0.0,
+        0.0
+      ],
+      "equivalent_001": true,
+      "equivalent_002": true
+    },
+    {
+      "scenario": "no_phase_access",
+      "window": "boundary",
+      "gain": 0.0,
+      "nominal95": [
+        0.0,
+        0.0
+      ],
+      "bonferroni20": [
+        0.0,
+        0.0
+      ],
+      "bootstrap90": [
+        0.0,
+        0.0
+      ],
+      "equivalent_001": true,
+      "equivalent_002": true
+    },
+    {
+      "scenario": "parallel",
+      "window": "early",
+      "gain": -0.000770390314190401,
+      "nominal95": [
+        -0.0020387905095275334,
+        0.00017158698035724094
+      ],
+      "bonferroni20": [
+        -0.0028928022737193123,
+        0.0005313640902076034
+      ],
+      "bootstrap90": [
+        -0.0017958522121999663,
+        5.559789364626029e-05
+      ],
+      "equivalent_001": false,
+      "equivalent_002": true
+    },
+    {
+      "scenario": "parallel",
+      "window": "boundary",
+      "gain": -0.0024940946214078927,
+      "nominal95": [
+        -0.0072459484654151685,
+        0.0018087886227379783
+      ],
+      "bonferroni20": [
+        -0.010162201356542349,
+        0.0038701183163930425
+      ],
+      "bootstrap90": [
+        -0.006439772919350139,
+        0.0011801862155949793
+      ],
+      "equivalent_001": false,
+      "equivalent_002": false
+    },
+    {
+      "scenario": "recurring",
+      "window": "early",
+      "gain": 0.008166260848306465,
+      "nominal95": [
+        0.004844088330654108,
+        0.01164141759831043
+      ],
+      "bonferroni20": [
+        0.0031312249696345577,
+        0.013609469700349312
+      ],
+      "bootstrap90": [
+        0.005358687090170254,
+        0.011071383554865817
+      ],
+      "equivalent_001": false,
+      "equivalent_002": false
+    },
+    {
+      "scenario": "recurring",
+      "window": "boundary",
+      "gain": -0.0024468558076333195,
+      "nominal95": [
+        -0.007203373311844348,
+        0.0018581677623131082
+      ],
+      "bonferroni20": [
+        -0.010123851491075704,
+        0.003915992798538028
+      ],
+      "bootstrap90": [
+        -0.006395279212343358,
+        0.0012268585686705206
+      ],
+      "equivalent_001": false,
+      "equivalent_002": false
+    },
+    {
+      "scenario": "stationary",
+      "window": "early",
+      "gain": -0.0004775567784272327,
+      "nominal95": [
+        -0.0014642817190844617,
+        0.00029499706283693365
+      ],
+      "bonferroni20": [
+        -0.0021151266579610885,
+        0.0006181827175196852
+      ],
+      "bootstrap90": [
+        -0.0012776152497115066,
+        0.000193438519525486
+      ],
+      "equivalent_001": false,
+      "equivalent_002": true
+    },
+    {
+      "scenario": "stationary",
+      "window": "boundary",
+      "gain": -0.0007290365529113969,
+      "nominal95": [
+        -0.0022628657355504792,
+        0.000434524937948148
+      ],
+      "bonferroni20": [
+        -0.003307411679112341,
+        0.0009529984088367884
+      ],
+      "bootstrap90": [
+        -0.001966277645022487,
+        0.0002755403517342013
+      ],
+      "equivalent_001": false,
+      "equivalent_002": true
+    }
+  ],
+  "real": [
+    {
+      "dataset": "sunspots",
+      "horizon": 1,
+      "kernel_ridge": 0.6033995579928395,
+      "qru": 0.5767584831892473,
+      "qru_sd": 0.012234637509147462,
+      "ar1": 0.49882544390233713,
+      "ar1_sd": 0.0,
+      "persistence": 0.5307467490354718,
+      "persistence_sd": 0.0
+    },
+    {
+      "dataset": "sunspots",
+      "horizon": 5,
+      "kernel_ridge": 2.813848557226841,
+      "qru": 3.2269129182088285,
+      "qru_sd": 0.13168342765314336,
+      "ar1": 2.4519685971554166,
+      "ar1_sd": 0.0,
+      "persistence": 4.397968984431108,
+      "persistence_sd": 0.0
+    },
+    {
+      "dataset": "nile",
+      "horizon": 1,
+      "kernel_ridge": 1.2411028962615687,
+      "qru": 1.4684681698067947,
+      "qru_sd": 0.06684900180641368,
+      "ar1": 1.1316354849108468,
+      "ar1_sd": 0.0,
+      "persistence": 1.275028381055423,
+      "persistence_sd": 0.0
+    },
+    {
+      "dataset": "nile",
+      "horizon": 5,
+      "kernel_ridge": 1.5355616334510502,
+      "qru": 1.535823935390077,
+      "qru_sd": 0.12323775106177386,
+      "ar1": 1.6419787412327898,
+      "ar1_sd": 0.0,
+      "persistence": 2.110565608645496,
+      "persistence_sd": 0.0
+    }
+  ]
+}

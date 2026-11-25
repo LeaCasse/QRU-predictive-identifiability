@@ -1,0 +1,417 @@
+{
+  "seed": 44091,
+  "affine_configurations": 88,
+  "affine_max_error": 5.551115123125783e-16,
+  "rows": [
+    {
+      "gamma": 0.0,
+      "passive_max_error": 2.220446049250313e-16,
+      "phase_gap": -1.1102230246251565e-16,
+      "calibrated_gap": 2.7755575615628914e-16,
+      "typical_risk": 1.0,
+      "optimal_risk": 1.0,
+      "typical_shots": null,
+      "optimal_shots": null
+    },
+    {
+      "gamma": 0.025,
+      "passive_max_error": 2.498001805406602e-16,
+      "phase_gap": 0.03872983346207415,
+      "calibrated_gap": 0.04999999999999993,
+      "typical_risk": 0.9996875,
+      "optimal_risk": 0.9993749999999999,
+      "typical_shots": 8657,
+      "optimal_shots": 4329
+    },
+    {
+      "gamma": 0.05,
+      "passive_max_error": 3.0531133177191805e-16,
+      "phase_gap": 0.07745966692414818,
+      "calibrated_gap": 0.09999999999999998,
+      "typical_risk": 0.9987500000000001,
+      "optimal_risk": 0.9974999999999998,
+      "typical_shots": 2163,
+      "optimal_shots": 1081
+    },
+    {
+      "gamma": 0.07500000000000001,
+      "passive_max_error": 2.914335439641036e-16,
+      "phase_gap": 0.11618950038622244,
+      "calibrated_gap": 0.15000000000000013,
+      "typical_risk": 0.9971875,
+      "optimal_risk": 0.994375,
+      "typical_shots": 961,
+      "optimal_shots": 481
+    },
+    {
+      "gamma": 0.1,
+      "passive_max_error": 3.191891195797325e-16,
+      "phase_gap": 0.15491933384829665,
+      "calibrated_gap": 0.2,
+      "typical_risk": 0.995,
+      "optimal_risk": 0.9900000000000001,
+      "typical_shots": 541,
+      "optimal_shots": 269
+    },
+    {
+      "gamma": 0.125,
+      "passive_max_error": 2.8449465006019636e-16,
+      "phase_gap": 0.19364916731037074,
+      "calibrated_gap": 0.25000000000000017,
+      "typical_risk": 0.9921875000000002,
+      "optimal_risk": 0.984375,
+      "typical_shots": 345,
+      "optimal_shots": 173
+    },
+    {
+      "gamma": 0.15000000000000002,
+      "passive_max_error": 3.0531133177191805e-16,
+      "phase_gap": 0.23237900077244494,
+      "calibrated_gap": 0.30000000000000004,
+      "typical_risk": 0.9887499999999999,
+      "optimal_risk": 0.9774999999999999,
+      "typical_shots": 239,
+      "optimal_shots": 119
+    },
+    {
+      "gamma": 0.17500000000000002,
+      "passive_max_error": 3.131175874138137e-16,
+      "phase_gap": 0.27110883423451915,
+      "calibrated_gap": 0.34999999999999987,
+      "typical_risk": 0.9846874999999998,
+      "optimal_risk": 0.9693750000000002,
+      "typical_shots": 175,
+      "optimal_shots": 87
+    },
+    {
+      "gamma": 0.2,
+      "passive_max_error": 4.163336342344337e-16,
+      "phase_gap": 0.30983866769659324,
+      "calibrated_gap": 0.4,
+      "typical_risk": 0.9800000000000003,
+      "optimal_risk": 0.9600000000000002,
+      "typical_shots": 135,
+      "optimal_shots": 67
+    },
+    {
+      "gamma": 0.225,
+      "passive_max_error": 2.914335439641036e-16,
+      "phase_gap": 0.34856850115866733,
+      "calibrated_gap": 0.45000000000000007,
+      "typical_risk": 0.9746875000000002,
+      "optimal_risk": 0.9493750000000001,
+      "typical_shots": 107,
+      "optimal_shots": 53
+    },
+    {
+      "gamma": 0.25,
+      "passive_max_error": 3.0531133177191805e-16,
+      "phase_gap": 0.3872983346207417,
+      "calibrated_gap": 0.5000000000000002,
+      "typical_risk": 0.9687500000000001,
+      "optimal_risk": 0.9375,
+      "typical_shots": 85,
+      "optimal_shots": 43
+    },
+    {
+      "gamma": 0.275,
+      "passive_max_error": 3.8163916471489756e-16,
+      "phase_gap": 0.4260281680828158,
+      "calibrated_gap": 0.55,
+      "typical_risk": 0.9621875000000001,
+      "optimal_risk": 0.9243750000000002,
+      "typical_shots": 71,
+      "optimal_shots": 35
+    },
+    {
+      "gamma": 0.30000000000000004,
+      "passive_max_error": 4.2847669856627135e-16,
+      "phase_gap": 0.4647580015448901,
+      "calibrated_gap": 0.6000000000000002,
+      "typical_risk": 0.9550000000000003,
+      "optimal_risk": 0.9100000000000003,
+      "typical_shots": 59,
+      "optimal_shots": 29
+    },
+    {
+      "gamma": 0.325,
+      "passive_max_error": 4.163336342344337e-16,
+      "phase_gap": 0.503487835006964,
+      "calibrated_gap": 0.6499999999999999,
+      "typical_risk": 0.9471875000000002,
+      "optimal_risk": 0.8943749999999999,
+      "typical_shots": 51,
+      "optimal_shots": 25
+    },
+    {
+      "gamma": 0.35000000000000003,
+      "passive_max_error": 4.3021142204224816e-16,
+      "phase_gap": 0.5422176684690385,
+      "calibrated_gap": 0.7,
+      "typical_risk": 0.93875,
+      "optimal_risk": 0.8775,
+      "typical_shots": 43,
+      "optimal_shots": 21
+    },
+    {
+      "gamma": 0.375,
+      "passive_max_error": 4.475586568020162e-16,
+      "phase_gap": 0.5809475019311123,
+      "calibrated_gap": 0.75,
+      "typical_risk": 0.9296875,
+      "optimal_risk": 0.8593750000000001,
+      "typical_shots": 37,
+      "optimal_shots": 19
+    },
+    {
+      "gamma": 0.4,
+      "passive_max_error": 4.3021142204224816e-16,
+      "phase_gap": 0.6196773353931866,
+      "calibrated_gap": 0.7999999999999999,
+      "typical_risk": 0.9199999999999999,
+      "optimal_risk": 0.8400000000000001,
+      "typical_shots": 33,
+      "optimal_shots": 17
+    },
+    {
+      "gamma": 0.42500000000000004,
+      "passive_max_error": 5.412337245047638e-16,
+      "phase_gap": 0.6584071688552608,
+      "calibrated_gap": 0.8499999999999999,
+      "typical_risk": 0.9096874999999998,
+      "optimal_risk": 0.8193750000000001,
+      "typical_shots": 29,
+      "optimal_shots": 15
+    },
+    {
+      "gamma": 0.45,
+      "passive_max_error": 6.38378239159465e-16,
+      "phase_gap": 0.6971370023173349,
+      "calibrated_gap": 0.9000000000000001,
+      "typical_risk": 0.8987499999999999,
+      "optimal_risk": 0.7974999999999999,
+      "typical_shots": 25,
+      "optimal_shots": 13
+    },
+    {
+      "gamma": 0.47500000000000003,
+      "passive_max_error": 6.279698983036042e-16,
+      "phase_gap": 0.7358668357794091,
+      "calibrated_gap": 0.95,
+      "typical_risk": 0.8871874999999998,
+      "optimal_risk": 0.774375,
+      "typical_shots": 23,
+      "optimal_shots": 11
+    },
+    {
+      "gamma": 0.5,
+      "passive_max_error": 5.620504062164855e-16,
+      "phase_gap": 0.7745966692414832,
+      "calibrated_gap": 1.0000000000000002,
+      "typical_risk": 0.8750000000000002,
+      "optimal_risk": 0.7500000000000002,
+      "typical_shots": 21,
+      "optimal_shots": 9
+    },
+    {
+      "gamma": 0.525,
+      "passive_max_error": 6.071532165918825e-16,
+      "phase_gap": 0.8133265027035576,
+      "calibrated_gap": 1.05,
+      "typical_risk": 0.8621875000000002,
+      "optimal_risk": 0.7243749999999999,
+      "typical_shots": 19,
+      "optimal_shots": 9
+    },
+    {
+      "gamma": 0.55,
+      "passive_max_error": 7.077671781985373e-16,
+      "phase_gap": 0.8520563361656317,
+      "calibrated_gap": 1.1,
+      "typical_risk": 0.8487500000000002,
+      "optimal_risk": 0.6974999999999999,
+      "typical_shots": 17,
+      "optimal_shots": 7
+    },
+    {
+      "gamma": 0.5750000000000001,
+      "passive_max_error": 6.175615574477433e-16,
+      "phase_gap": 0.890786169627706,
+      "calibrated_gap": 1.1500000000000004,
+      "typical_risk": 0.8346875000000001,
+      "optimal_risk": 0.6693749999999997,
+      "typical_shots": 15,
+      "optimal_shots": 7
+    },
+    {
+      "gamma": 0.6000000000000001,
+      "passive_max_error": 7.4593109467002705e-16,
+      "phase_gap": 0.92951600308978,
+      "calibrated_gap": 1.2000000000000002,
+      "typical_risk": 0.82,
+      "optimal_risk": 0.6400000000000001,
+      "typical_shots": 15,
+      "optimal_shots": 7
+    },
+    {
+      "gamma": 0.625,
+      "passive_max_error": 6.765421556309548e-16,
+      "phase_gap": 0.9682458365518543,
+      "calibrated_gap": 1.2500000000000002,
+      "typical_risk": 0.8046874999999998,
+      "optimal_risk": 0.6093750000000002,
+      "typical_shots": 13,
+      "optimal_shots": 5
+    },
+    {
+      "gamma": 0.65,
+      "passive_max_error": 7.771561172376096e-16,
+      "phase_gap": 1.0069756700139285,
+      "calibrated_gap": 1.3,
+      "typical_risk": 0.7887500000000001,
+      "optimal_risk": 0.5775000000000002,
+      "typical_shots": 11,
+      "optimal_shots": 5
+    },
+    {
+      "gamma": 0.675,
+      "passive_max_error": 7.147060721024445e-16,
+      "phase_gap": 1.0457055034760026,
+      "calibrated_gap": 1.35,
+      "typical_risk": 0.7721875000000002,
+      "optimal_risk": 0.5443750000000002,
+      "typical_shots": 11,
+      "optimal_shots": 5
+    },
+    {
+      "gamma": 0.7000000000000001,
+      "passive_max_error": 9.194034422677078e-16,
+      "phase_gap": 1.0844353369380768,
+      "calibrated_gap": 1.4000000000000004,
+      "typical_risk": 0.7549999999999999,
+      "optimal_risk": 0.5099999999999996,
+      "typical_shots": 11,
+      "optimal_shots": 5
+    },
+    {
+      "gamma": 0.7250000000000001,
+      "passive_max_error": 9.645062526431047e-16,
+      "phase_gap": 1.1231651704001508,
+      "calibrated_gap": 1.4500000000000002,
+      "typical_risk": 0.7371875,
+      "optimal_risk": 0.4743749999999999,
+      "typical_shots": 9,
+      "optimal_shots": 5
+    },
+    {
+      "gamma": 0.75,
+      "passive_max_error": 8.951173136040325e-16,
+      "phase_gap": 1.161895003862225,
+      "calibrated_gap": 1.5,
+      "typical_risk": 0.7187500000000002,
+      "optimal_risk": 0.4375,
+      "typical_shots": 9,
+      "optimal_shots": 3
+    },
+    {
+      "gamma": 0.775,
+      "passive_max_error": 8.881784197001252e-16,
+      "phase_gap": 1.2006248373242991,
+      "calibrated_gap": 1.5499999999999998,
+      "typical_risk": 0.6996874999999999,
+      "optimal_risk": 0.39937500000000026,
+      "typical_shots": 9,
+      "optimal_shots": 3
+    },
+    {
+      "gamma": 0.8,
+      "passive_max_error": 9.367506770274758e-16,
+      "phase_gap": 1.2393546707863734,
+      "calibrated_gap": 1.6,
+      "typical_risk": 0.6800000000000002,
+      "optimal_risk": 0.36000000000000015,
+      "typical_shots": 7,
+      "optimal_shots": 3
+    },
+    {
+      "gamma": 0.8250000000000001,
+      "passive_max_error": 9.228728892196614e-16,
+      "phase_gap": 1.2780845042484477,
+      "calibrated_gap": 1.6500000000000004,
+      "typical_risk": 0.6596875000000001,
+      "optimal_risk": 0.31937499999999963,
+      "typical_shots": 7,
+      "optimal_shots": 3
+    },
+    {
+      "gamma": 0.8500000000000001,
+      "passive_max_error": 9.298117831235686e-16,
+      "phase_gap": 1.3168143377105217,
+      "calibrated_gap": 1.7000000000000002,
+      "typical_risk": 0.63875,
+      "optimal_risk": 0.27749999999999986,
+      "typical_shots": 7,
+      "optimal_shots": 3
+    },
+    {
+      "gamma": 0.875,
+      "passive_max_error": 1.0685896612017132e-15,
+      "phase_gap": 1.355544171172596,
+      "calibrated_gap": 1.75,
+      "typical_risk": 0.6171874999999998,
+      "optimal_risk": 0.23437500000000006,
+      "typical_shots": 7,
+      "optimal_shots": 3
+    },
+    {
+      "gamma": 0.9,
+      "passive_max_error": 9.992007221626409e-16,
+      "phase_gap": 1.39427400463467,
+      "calibrated_gap": 1.8000000000000003,
+      "typical_risk": 0.5950000000000003,
+      "optimal_risk": 0.19000000000000017,
+      "typical_shots": 5,
+      "optimal_shots": 3
+    },
+    {
+      "gamma": 0.925,
+      "passive_max_error": 1.1032841307212493e-15,
+      "phase_gap": 1.4330038380967443,
+      "calibrated_gap": 1.85,
+      "typical_risk": 0.5721874999999998,
+      "optimal_risk": 0.14437499999999986,
+      "typical_shots": 5,
+      "optimal_shots": 1
+    },
+    {
+      "gamma": 0.9500000000000001,
+      "passive_max_error": 1.0894063429134349e-15,
+      "phase_gap": 1.4717336715588185,
+      "calibrated_gap": 1.9,
+      "typical_risk": 0.5487500000000001,
+      "optimal_risk": 0.09749999999999967,
+      "typical_shots": 5,
+      "optimal_shots": 1
+    },
+    {
+      "gamma": 0.9750000000000001,
+      "passive_max_error": 1.0824674490095276e-15,
+      "phase_gap": 1.5104635050208928,
+      "calibrated_gap": 1.9500000000000002,
+      "typical_risk": 0.5246875,
+      "optimal_risk": 0.049374999999999836,
+      "typical_shots": 5,
+      "optimal_shots": 1
+    },
+    {
+      "gamma": 1.0,
+      "passive_max_error": 1.124100812432971e-15,
+      "phase_gap": 1.5491933384829668,
+      "calibrated_gap": 2.0,
+      "typical_risk": 0.5000000000000002,
+      "optimal_risk": 0.0,
+      "typical_shots": 5,
+      "optimal_shots": 1
+    }
+  ]
+}

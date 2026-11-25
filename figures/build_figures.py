@@ -73,9 +73,10 @@ def main():
     source = Path(__file__).resolve().parents[1] / 'data'
     md = main_data()
     sd = supporting_data()
-    pred = {'controlled_summary':md['stream_summary'],'real_summary':sd['real_summary']}
+    streams = json.loads((source / '../results/predictive/streams.json').read_text())
     det,pairs,arch,budget = md['finite_sites'],md['finite_pairs'],md['architecture'],sd['budget']
-    summary=pred['controlled_summary'];style()
+    summary=streams['controlled_summary']
+    style()
 
     # Appendix I: complete raw-count baseline experiment, per-run intervals.
     qpu = qpu_differences(Path(__file__).resolve().parent)
@@ -223,36 +224,34 @@ def main():
 
     fig, ax = plt.subplots(1, 2, figsize=(6.8, 4.45), sharey=True,
                            constrained_layout=True)
-    all_rows = [r for r in summary if r['policy'] == 'phase' and r['horizon'] == 5]
+    all_rows = [r for r in summary if r['policy'] == 'phase' and r['horizon'] == 1]
     forest(ax[0], all_rows, '(a) Early after observed onset')
     forest(ax[1], all_rows, '(b) Crossing the boundary', interval='boundary')
     ax[1].tick_params(axis='y',labelleft=False)
     save(fig, dest, 'appendix_G1_causal_robustness.pdf')
 
-    real = pred['real_summary']
-    fig, ax = plt.subplots(figsize=(6.4, 2.8), constrained_layout=True)
-    datasets = [('sunspots', 1), ('sunspots', 5), ('nile', 1), ('nile', 5)]
-    for i, method, color, symbol, label in [(0,'qru',BLUE,'o','QRU = full-manifold Fourier'),
-                                            (1,'ar1',ORANGE,'s','AR(1)'),
-                                            (2,'persistence',GRAY,'^','Persistence')]:
-        values=[]
-        for d,h in datasets:
-            entries=[r['normalized_mse'] for r in real if
-                     (r['dataset'],r['horizon'],r['method'])==(d,h,method)]
-            assert len(entries)==3
-            values.append(np.mean(entries))
-        xx=np.arange(4)+[-.18,0,.18][i]
-        ax.scatter(xx,values,marker=symbol,color=color,s=42,label=label,zorder=3)
+    replay = json.loads((source.parent / 'results/predictive/review_controls.json').read_text())['real']
+    fig, ax = plt.subplots(figsize=(6.4, 2.95), constrained_layout=True)
+    for offset, method, color, symbol, label in [
+        (-.24,'qru',BLUE,'o','QRU / Fourier'),
+        (-.08,'ar1',ORANGE,'s','AR(1)'),
+        (+.08,'kernel_ridge',TEAL,'D','RBF kernel ridge'),
+        (+.24,'persistence',GRAY,'^','Persistence'),
+    ]:
+        xx=np.arange(4)+offset
+        scores=[row[method] for row in replay]
         if method=='qru':
-            for j,(d,h) in enumerate(datasets):
-                vals=[r['normalized_mse'] for r in real if
-                      (r['dataset'],r['horizon'],r['method'])==(d,h,'qru')]
-                ax.scatter([xx[j]]*3,vals,marker='|',color=color,alpha=.6,s=70)
+            ax.errorbar(xx,scores,yerr=[row['qru_sd'] for row in replay],
+                        fmt=symbol,color=color,ms=5,capsize=2,lw=.85,label=label,zorder=3)
+        else:
+            ax.scatter(xx,scores,marker=symbol,color=color,s=32,label=label,zorder=3)
     ax.set_yscale('log')
-    ax.set_xticks(range(4), ['Sunspots H1', 'Sunspots H5', 'Nile H1', 'Nile H5'])
-    ax.set_ylabel('Mean normalized MSE, three starts (log scale)')
-    ax.legend(fontsize=7, ncol=2, loc='upper left')
-    ax.grid(axis='y', color='.9', lw=.5)
+    ax.set_xticks(range(4), ['Sunspots: 1 step', 'Sunspots: 5 steps', 'Nile: 1 step', 'Nile: 5 steps'])
+    ax.set_ylabel('Normalized mean squared error')
+    ax.set(ylim=(.43,6.6), yticks=[.5,1,2,4], yticklabels=['0.5','1','2','4'])
+    ax.minorticks_off()
+    ax.legend(fontsize=7,ncol=2,loc='upper left')
+    ax.grid(axis='y',color='.9',lw=.5)
     save(fig, dest, 'appendix_H1_real_series.pdf')
     print('Built nine appendix figures from reference records and raw hardware counts.')
 

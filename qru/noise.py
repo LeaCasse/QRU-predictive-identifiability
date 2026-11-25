@@ -14,8 +14,11 @@ def _layer(theta, alpha, x):
     return rz @ rx @ ry
 
 
-def density_output(x, theta, alpha, gamma=1., channel='dephasing', location='interlayer'):
-    """Z means with the same channel after every non-final layer or at output.
+def density_output(x, theta, alpha, gamma=1., channel='dephasing', location='interlayer', *, after_layer=None):
+    """Z means with a channel at the chosen location.
+
+    For interlayer noise, give a one-based after_layer to select one gap.
+    The default inserts a channel after each non-final layer.
 
     Z dephasing maps (rx,ry,rz) to (gamma*rx,gamma*ry,rz), gamma in [0,1].
     Isotropic depolarization is an explicit control. For the two-layer paper
@@ -27,6 +30,9 @@ def density_output(x, theta, alpha, gamma=1., channel='dephasing', location='int
         raise ValueError('gamma must lie in [0, 1].')
     if channel not in ('dephasing', 'depolarizing') or location not in ('interlayer', 'final'):
         raise ValueError('Unknown channel or location.')
+    if after_layer is not None and (location != 'interlayer' or not isinstance(after_layer, (int, np.integer))
+                                    or not 1 <= after_layer < len(alpha)):
+        raise ValueError('after_layer must identify an internal gap.')
     if not np.all(np.isfinite(theta)) or not np.all(np.isfinite(alpha)):
         raise ValueError('Circuit parameters must be finite.')
     def apply(rho):
@@ -38,7 +44,7 @@ def density_output(x, theta, alpha, gamma=1., channel='dephasing', location='int
         for layer, (parameters, scale) in enumerate(zip(theta, alpha)):
             u = _layer(parameters, scale, value)
             rho = u @ rho @ u.conj().T
-            if layer < len(alpha)-1 and location == 'interlayer':
+            if layer < len(alpha)-1 and location == 'interlayer' and (after_layer is None or layer+1 == after_layer):
                 rho = apply(rho)
         if location == 'final':
             rho = apply(rho)
