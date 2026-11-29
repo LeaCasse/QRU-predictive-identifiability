@@ -17,7 +17,7 @@ EXPERIMENTS = {
     'phase-design': 'phase_design', 'branch-selection': 'branch_selection',
     'algebraic-fiber': 'algebraic_fiber', 'hardware-noise': 'hardware/noise_diagnostic',
     'attainable-set': 'attainable_set', 'control-design': 'control_design',
-    'noisy-streams': 'dephased_streams', 'shot-covariance': 'shot_covariance',
+    'noisy-streams': 'dephased_streams', 'noisy-transfer': 'noisy_transfer', 'shot-covariance': 'shot_covariance',
     'channel-probes': 'channel_probes', 'latent-monitoring': 'latent_monitoring',
     'review-controls': 'review_controls', 'interval-noise': 'hardware/interval_diagnostic',
     'depth-family': 'depth_family', 'branch-robustness': 'branch_robustness', 'metric-noise': 'hardware/metric_noise',
@@ -50,9 +50,10 @@ def main():
                                 ('build_dephasing_figure.py',[]),
                                 ('build_branch_figure.py',[]),
                                 ('build_depth_figure.py',[]),
-                                ('build_fiber_figure.py',[])]:
+                                ('build_fiber_figure.py',[]),
+                                ('build_transfer_figure.py',[])]:
             run(['figures/'+script], options)
-        print('25 article figures: build/figures/ (PDF and PNG).')
+        print('26 article figures: build/figures/ (PDF and PNG).')
     else:
         if args.target == 'reference':
             run(['experiments/reference.py'],extra)
