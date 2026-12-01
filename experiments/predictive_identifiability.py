@@ -15,7 +15,7 @@ from qru.predictive_identifiability import (mathematical_checks,controlled_strea
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--output',type=Path,required=True)
-    parser.add_argument('--seeds',type=int,default=32)
+    parser.add_argument('--seeds',type=int,default=128)
     parser.add_argument('--first-seed',type=int,default=1300)
     parser.add_argument('--skip-real',action='store_true')
     parser.add_argument('--real-only',action='store_true',help='Refresh real replay in an existing snapshot; preserve controlled trials')
@@ -39,6 +39,7 @@ def main():
     averaged=[dict(scenario=k[0],policy=k[1],horizon=k[2],t=k[3],mean_future_mse=float(np.mean(v)))
               for k,v in curves.items()]
     out=dict(protocol={'shots_per_step':4,'stream_length':180,'horizons':[1,5],
+                       'controlled_seed_count':args.seeds if rows else 0,'controlled_first_seed':args.first_seed if rows else None,
                        'prior_r_grid':17,'prior_phase_grid':48,'unknown_branch_states':2,
                        'phase_query':'one of four natural shots replaced; target mechanism must be controllable',
                        'future_control':'public only in abrupt_planned; otherwise persist observed current alpha',

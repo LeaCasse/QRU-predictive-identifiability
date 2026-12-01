@@ -27,7 +27,7 @@ def main():
         a.errorbar(np.arange(2)+(idx-.5)*.13,v[:,0],yerr=[v[:,0]-v[:,1],v[:,2]-v[:,0]],
                    fmt=symbol,markersize=5,capsize=3,color=color,label=model.capitalize())
     a.axhline(0,c='#93a0aa',lw=1,zorder=0)
-    a.set(title='a  Path support',ylabel=r'MSE minus binary ($\times 10^3$)',
+    a.set(title='a  Path support ($r=0.7$)',ylabel=r'MSE minus binary ($\times 10^3$)',
           xticks=[0,1],xticklabels=['Mixed circle','Pure A or B'])
     a.set_xlim(-.36,1.38);a.set_ylim(-12.4,3.3)
     a.legend(frameon=False,loc='lower right',fontsize=9,handlelength=1.2)
@@ -39,7 +39,7 @@ def main():
         ('oracle',':',BLUE,'D','Known')]:
         vals=[z['mean_mse'][model+'_phase']*1e3 for z in d['calibration']]
         b.plot(range(3),vals,linestyle=style,color=color,marker=symbol,ms=4.6,lw=1.45,label=name)
-    b.set(title='b  Coherence calibration',ylabel=r'Early MSE ($\times 10^3$)',
+    b.set(title='b  Coherence calibration ($r=0.6$)',ylabel=r'Early MSE ($\times 10^3$)',
           xticks=range(3),xticklabels=['0.52','0.70','0.90'],xlabel='Target coherence')
     b.set_xlim(-.16,2.16);b.set_ylim(1.38,4.94)
     b.grid(axis='y',alpha=.19);b.set_axisbelow(True)

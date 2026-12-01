@@ -199,8 +199,7 @@ def phase_information(data):
     for i,(policy,color) in enumerate(zip(order,[GRAY,PURPLE,TEAL])):
         rr=[r for r in data['stream_trials'] if r['scenario']=='abrupt_planned' and r['policy']==policy]
         vals=np.array([r['branch_probability_before'] for r in sorted(rr,key=lambda r:r['seed'])])
-        assert len(vals)==32
-        ax[2].scatter(i+rng.uniform(-.13,.13,32),vals,color=color,alpha=.55,s=12,lw=0)
+        ax[2].scatter(i+rng.uniform(-.13,.13,len(vals)),vals,color=color,alpha=.55,s=12,lw=0)
         ax[2].scatter(i,vals.mean(),marker='_',s=170,color='#25313b',lw=2,zorder=4)
     ax[2].axhline(.5,color=GRAY,ls=':',lw=.9)
     ax[2].set(xticks=[0,1,2],xticklabels=labs,ylabel='Correct-branch posterior',ylim=(-.035,1.06))
@@ -225,7 +224,12 @@ def forest(ax, rows, interval, title, labels=True):
         low,high=r[prefix+'_low'],r[prefix+'_high']
         color=TEAL if low>0 else (RED if high<0 else GRAY)
         ax.plot([low,high],[y,y],color=color,lw=1.8)
-        ax.scatter(gain,y,color=color,s=20,zorder=3)
+        if low>0:
+            ax.scatter(gain,y,color=color,marker='s',s=20,zorder=3)
+        elif high<0:
+            ax.scatter(gain,y,color=color,marker='x',s=22,zorder=3)
+        else:
+            ax.scatter(gain,y,facecolors='white',edgecolors=color,s=20,zorder=3)
     ax.axvline(0,color='#3b4651',lw=.8)
     ax.set_yticks(yy,[LABELS[s] for s in ORDER] if labels else ['']*len(ORDER))
     ax.tick_params(axis='y',length=0,pad=7)
@@ -241,13 +245,13 @@ def streams(data):
     for ax,scenario,title in [(a,'abrupt_planned','(a) Announced future control'),
                               (b,'abrupt_unannounced','(b) Unannounced change')]:
         ax.axvspan(70,90,color='#e8ecef',alpha=.9,zorder=0)
-        for policy,color,ls,label in [('passive',GRAY,'-','Passive'),('blind_phase',PURPLE,':','Blind phase'),
-                                      ('phase',TEAL,'-','Target phase')]:
+        for policy,color,ls,marker,label in [('passive',GRAY,'--','o','Passive'),('blind_phase',PURPLE,':','D','Blind phase'),
+                                      ('phase',TEAL,'--','s','Target phase')]:
             rr=sorted([r for r in data['stream_curves'] if r['scenario']==scenario and r['policy']==policy],
                        key=lambda r:r['t'])
             rr=[r for r in rr if 35<=r['t']<=145]
             ax.plot([r['t']+2 for r in rr],[r['mean_future_mse'] for r in rr],
-                    color=color,ls=ls,label=label,lw=1.4)
+                    color=color,ls=ls,marker=marker,ms=2.6,mfc='white' if policy=='passive' else color,label=label,lw=1.2)
         ax.set(xlabel='Forecast origin (5-origin averages)',ylabel='Mean five-step prediction MSE',
                xlim=(35,147),ylim=(0,.029),xticks=[40,80,120])
         ax.text(.5,1.018,'Change times 70-90 (shaded)',transform=ax.transAxes,
@@ -261,7 +265,7 @@ def streams(data):
     forest(c,rows,'early','(c) Early after observed onset')
     forest(d,rows,'boundary','(d) Forecast crosses the change',labels=False)
     c.set_xlim(-.067,.016);c.set_xticks([-.06,-.03,0])
-    d.set_xlim(-.0085,.016);d.set_xticks([-.005,0,.005,.010,.015])
+    d.set_xlim(-.0085,.018);d.set_xticks([-.005,0,.005,.010,.015])
     save(fig,'fig5_stream_prediction_risk')
 
 
@@ -274,7 +278,7 @@ def validate(data):
     trials=data['stream_trials']
     for r in data['stream_summary']:
         rr=[x for x in trials if x['policy']==r['policy'] and x['scenario']==r['scenario']]
-        assert len(rr)==32 and {x['shots'] for x in rr}=={720}
+        assert len(rr)==r['seeds'] and {x['shots'] for x in rr}=={720}
         for key in ['early_future_mse','boundary_future_mse','branch_probability_before']:
             assert np.isclose(np.mean([x[key] for x in rr]),r[key],atol=1e-14)
         if r['policy']=='phase':

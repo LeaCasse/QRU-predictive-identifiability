@@ -112,8 +112,8 @@ class ScientificChecks(unittest.TestCase):
 
     def test_paired_stream_trials_and_bootstrap(self):
         data=read('results/predictive/streams.json');rows=data['controlled_trials']
-        self.assertEqual(len(rows),32*10*3*2)
-        self.assertEqual({r['seed'] for r in rows},set(range(1300,1332)))
+        self.assertEqual(len(rows),128*10*3*2)
+        self.assertEqual({r['seed'] for r in rows},set(range(1300,1428)))
         self.assertEqual({r['shots'] for r in rows},{720})
         self.assertLess(max(r['qru_classical_max_prediction_gap'] for r in rows),1e-12)
         for row in rows:
@@ -121,6 +121,7 @@ class ScientificChecks(unittest.TestCase):
             expected=0 if row['policy']=='passive' or row['scenario']=='no_phase_access' else 180
             self.assertEqual(row['phase_shots'],expected)
         current=paired_summary(rows)
+        self.assertEqual(len(current),len(data['controlled_summary']))
         for a,b in zip(current,data['controlled_summary']):
             self.assertEqual(a.keys(),b.keys())
             for key in a:

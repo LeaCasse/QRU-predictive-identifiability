@@ -7,6 +7,8 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from qru.noisy_fiber import geometry,circuit,mean,torus_coefficients
 from qru.noise import density_output
 
+COHORTS=[(0.7,.6),(0.7,.8),(0.9,.7),(0.5,.42)]
+
 def trial(seed,r,gamma,n_grid=96):
     rng=np.random.default_rng(seed)
     phi=rng.uniform(-np.pi,np.pi);angle=rng.uniform(-np.pi,np.pi)
@@ -45,17 +47,28 @@ def trial(seed,r,gamma,n_grid=96):
     return dict(seed=seed,r=r,gamma=gamma,phi=phi,circle_phase=angle,change=change,
                 target_A=[truth.real,truth.imag],mse=records,density_error=err)
 
+def summarize_cohort(rows):
+    """Marginal MSE intervals and paired contrasts from the same seed resamples."""
+    rng=np.random.default_rng(86400 + COHORTS.index((rows[0]['gamma'],rows[0]['r'])))
+    ix=rng.integers(0,len(rows),(20000,len(rows)))
+    mses={k:np.array([z['mse'][k] for z in rows]) for k in rows[0]['mse']}
+    boot={k:v[ix].mean(axis=1) for k,v in mses.items()}
+    center={k:float(v.mean()) for k,v in mses.items()}
+    per_arm={k:np.quantile(v,[.025,.975]).tolist() for k,v in boot.items()}
+    contrasts={}
+    for name,k,j in [('acquisition','matched_passive','matched_phase'),
+                     ('model','binary_phase','matched_phase')]:
+        delta=mses[k]-mses[j]
+        contrasts[name]=[float(delta.mean()),*np.quantile(delta[ix].mean(1),[.025,.975]).tolist()]
+    return dict(gamma=rows[0]['gamma'],r=rows[0]['r'],mean_mse=center,
+                mean_mse_ci95=per_arm,paired_contrasts=contrasts)
+
+
 def run(n=64):
     rows=[];summary=[]
-    for gi,(gamma,radius) in enumerate([(0.7,.6),(0.7,.8),(0.9,.7),(0.5,.42)]):
+    for gamma,radius in COHORTS:
         site=[trial(seed,radius,gamma) for seed in range(57100,57100+n)];rows.extend(site)
-        rm={k:float(np.mean([z['mse'][k] for z in site])) for k in site[0]['mse']}
-        rng=np.random.default_rng(86400+gi);ix=rng.integers(0,n,(20000,n))
-        ci={}
-        for name,k,j in [('acquisition','matched_passive','matched_phase'),('model','binary_phase','matched_phase')]:
-            d=np.array([s['mse'][k]-s['mse'][j] for s in site])
-            ci[name]=[float(d.mean()),*np.quantile(d[ix].mean(1),[.025,.975]).tolist()]
-        summary.append(dict(gamma=gamma,r=radius,mean_mse=rm,paired_contrasts=ci))
+        summary.append(summarize_cohort(site))
     rng=np.random.default_rng(755);err=[]
     for _ in range(1000):
         gam=rng.uniform(.04,.999);r=rng.uniform(.01,gam*np.sqrt(2-gam*gam))

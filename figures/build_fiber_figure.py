@@ -26,12 +26,13 @@ def main():
     c.set_yscale('log');c.set_ylim(.00075,.022)
     modes=['matched_passive','matched_phase','binary_passive','binary_phase']
     columns=['#9cbebe','#007a78','#e2b4a7','#944033']
-    names=['Fibre / passive','Fibre / phase','Binary / passive','Binary / phase']
+    names=['Circle / passive','Circle / phase','Binary / passive','Binary / phase']
     for j,(m,n,col) in enumerate(zip(modes,names,columns)):
-        c.bar(np.arange(2)+(j-1.5)*.19,[d['mean_mse'][m] for d in data[:2]],width=.17,
-              color=col,edgecolor='#213141',linewidth=.45,label=n,bottom=.00075)
-        # reset visible upper ends to the recorded means
-        for rect,d in zip(c.containers[-1],data[:2]): rect.set_height(d['mean_mse'][m]-.00075)
+        means=np.array([d['mean_mse'][m] for d in data[:2]])
+        lo,hi=np.array([d['mean_mse_ci95'][m] for d in data[:2]]).T
+        c.bar(np.arange(2)+(j-1.5)*.19,means-.00075,width=.17,yerr=[means-lo,hi-means],
+              color=col,edgecolor='#213141',linewidth=.45,label=n,bottom=.00075,
+              error_kw={'ecolor':'#213141','elinewidth':.8,'capsize':2,'capthick':.8})
     c.set(title='c  Forecast error',ylabel='Early MSE',xticks=[0,1],xticklabels=['r = 0.6','r = 0.8'])
     c.grid(axis='y',alpha=.25);c.set_axisbelow(True)
     hh,ll=c.get_legend_handles_labels()
